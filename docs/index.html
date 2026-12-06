@@ -159,13 +159,13 @@ map.createPane('hazard'); map.getPane('hazard').style.zIndex = 450; map.getPane(
 map.createPane('substations'); map.getPane('substations').style.zIndex = 500;
 
 const bases = {
-  'CartoDB': L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'CartoDB',maxZoom:19}),
+  '淡色地図': L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png',{attribution:'<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank">地理院タイル</a>',maxNativeZoom:18,maxZoom:19}),
   'OSM': L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'OSM',maxZoom:19}),
   'Google 衛星': L.tileLayer('https://mt1.google.com/vt/lyrs=s&x={x}&y={y}&z={z}',{attribution:'Google',maxZoom:20}),
   '国土地理院': L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png',{attribution:'GSI',maxZoom:18}),
   '航空写真': L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/{z}/{x}/{y}.jpg',{attribution:'GSI',maxZoom:18}),
 };
-bases['CartoDB'].addTo(map);
+bases['淡色地図'].addTo(map);
 L.control.layers(bases,null,{position:'topright'}).addTo(map);
 
 const hazardLayers = {
@@ -260,8 +260,7 @@ function ensureScoreTileLayer(){
   scoreTileLayer = L.tileLayer(_tileUrl(currentScoreMode), {
     minZoom: 5, maxNativeZoom: R2_MAX_ZOOM, maxZoom: 18,
     opacity: scoreOpacity, pane: 'score',
-    attribution: '', tileSize: 256,
-    crossOrigin: true
+    attribution: '', tileSize: 256
   });
 }
 
